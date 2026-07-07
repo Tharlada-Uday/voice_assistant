@@ -1,0 +1,8 @@
+# Virtual enviroment
+task1/
+.venv/
+#python cache
+__pycache__/
+*.pyc 
+# enviroment variables
+.env 
