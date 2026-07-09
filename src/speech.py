@@ -6,8 +6,8 @@ def listen():
         audio=speech.listen(src) 
         try:
             temp=speech.recognize_google(audio)
-            print(temp)
+            return temp
         except sr.UnknownValueError:
-            print("I couldn't understand what you said.")
+            return "I couldn't understand what you said."
         except sr.RequestError as e:
-            print("Google Speech Recognition service is unavailable:", e)
+            return f"Google Speech Recognition service is unavailable: {e}"
