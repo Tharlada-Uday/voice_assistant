@@ -1,14 +1,12 @@
 import speech_recognition as sr
 speech = sr.Recognizer()
-with sr.Microphone() as src:
-    print("Listening")
-    while True:
+def listen():
+    with sr.Microphone() as src:
+        print("Listening")
         audio=speech.listen(src) 
         try:
             temp=speech.recognize_google(audio)
             print(temp)
-            if 'exit' in temp:
-                break
         except sr.UnknownValueError:
             print("I couldn't understand what you said.")
         except sr.RequestError as e:
