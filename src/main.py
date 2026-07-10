@@ -4,7 +4,7 @@ import weather
 while True:
     temp=speech.listen()
     print(temp)
-    if 'weather' in temp:
+    if 'weather' in temp.lower():
         #city=input("Enter Your city name ")
         speak.speak("Specify city name")
         temp2=speech.listen()
@@ -26,6 +26,6 @@ while True:
             print(message)
         except Exception as e:
             speak.speak('sorry , i did not understand')
-    if 'exit' in temp:
+    if 'exit' in temp.lower():
         speak.speak('Good bye')
         break 
