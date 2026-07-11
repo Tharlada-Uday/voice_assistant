@@ -1,5 +1,6 @@
 import speech 
 import speak 
+import news
 import weather
 while True:
     temp=speech.listen()
@@ -26,6 +27,21 @@ while True:
             print(message)
         except Exception as e:
             speak.speak('sorry , i did not understand')
+    if 'news' in temp.lower():
+        speak.speak('select your interested topic from the given below.  1 general, 2 world, 3 nation, 4 business, 5 technology, 6 entertainment, 7 sports, 8 science and 9 health. ')
+        topic=speech.listen()
+        print(topic)
+        try:
+            data=news.news(topic)
+            for article in data["articles"]:
+                speak.speak(f"Title: {article['title']}")
+                print("Title:", article['title'])
+                speak.speak(f"Description: {article['description']}")
+                print("Description:", article['description'])
+                print()
+        except Exception as e:
+            speak.speak("sorry i didn't understand" )
+    
     if 'exit' in temp.lower():
         speak.speak('Good bye')
         break 
