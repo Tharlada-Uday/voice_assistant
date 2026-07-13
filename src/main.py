@@ -2,6 +2,8 @@ import speech
 import speak 
 import news
 import weather
+import reminder
+from dateparser.search import search_dates
 while True:
     temp=speech.listen()
     print(temp)
@@ -27,6 +29,26 @@ while True:
             print(message)
         except Exception as e:
             speak.speak('sorry , i did not understand')
+    if  'remind me' in temp.lower():
+        speak.speak('What should I remind about')
+        print('What should I remind about')
+        temp2=speech.listen()
+        result=search_dates(temp2)
+        if result:
+            due_date = result[0][1]       # datetime object
+
+            
+
+            print("Title:", temp2)
+            print("Due:", due_date)
+
+            reminder.add_reminder(temp2, due_date)
+            speak.speak("Reminder added successfully")
+
+        else:
+            speak.speak("I couldn't understand the reminder time.")
+            title = temp
+        
     if 'news' in temp.lower():
         speak.speak('select your interested topic from the given below.  1 general, 2 world, 3 nation, 4 business, 5 technology, 6 entertainment, 7 sports, 8 science and 9 health. ')
         topic=speech.listen()
